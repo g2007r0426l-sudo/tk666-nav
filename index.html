@@ -1,16 +1,397 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0; url=https://tk666.cn/">
-<title>tk666</title>
-<script>
-  (function () {
-    var p = location.pathname.replace(/^\/tk666-nav\/?/, "/");
-    location.replace("https://tk666.cn" + p + location.search);
-  })();
-</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#f3f7ff">
+<title>本站最新地址</title>
+<style>
+  :root{
+    --bg1:#eef4ff; --bg2:#f9fbff;
+    --ink:#0b1f3a; --sub:#5a6b85; --line:#dfe8f7;
+    --blue:#1e66ff; --blue2:#4d8bff;
+    --ok:#17b26a; --bad:#ef4444; --idle:#b6c2d6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%);min-height:100%}
+  body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+  .wrap{max-width:680px;margin:0 auto;padding:28px 18px 56px}
+  h1{margin:8px 0 6px;text-align:center;font-size:26px;letter-spacing:.5px}
+  .sub{margin:0 0 22px;text-align:center;color:var(--sub);font-size:14px}
+  .perm{display:block;width:100%;border:0;cursor:pointer;background:linear-gradient(135deg,#e8f0ff,#eef5ff);
+    color:var(--blue);border-radius:16px;padding:16px 18px;font-size:16px;font-weight:700;text-align:center;
+    box-shadow:0 6px 18px rgba(30,102,255,.10);margin-bottom:18px}
+  .perm b{font-weight:800}
+  .list{display:flex;flex-direction:column;gap:12px}
+  .card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:14px 14px 14px 16px;cursor:pointer;transition:transform .08s ease,box-shadow .15s ease}
+  .card:active{transform:scale(.995)}
+  .num{flex:0 0 40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue2));
+    color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+  .meta{flex:1 1 auto;min-width:0}
+  .name{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--idle);flex:0 0 auto}
+  .dot.ok{background:var(--ok)} .dot.bad{background:var(--bad)}
+  .url{color:var(--sub);font-size:13px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tag{font-size:11px;color:#7c8db0;background:#f1f5ff;border-radius:6px;padding:2px 6px;font-weight:600}
+  .copy{flex:0 0 auto;border:0;background:#eef4ff;color:var(--blue);font-weight:700;font-size:13px;
+    padding:9px 14px;border-radius:10px;cursor:pointer}
+  .copy:active{background:#e0ebff}
+  .hint{color:#8b9ab4;font-size:12px;text-align:center;margin:18px 0 22px}
+  .save{display:block;width:100%;border:0;cursor:pointer;border-radius:16px;padding:18px;
+    background:linear-gradient(135deg,#1e66ff,#4d8bff);color:#fff;font-size:17px;font-weight:800;
+    box-shadow:0 10px 24px rgba(30,102,255,.28)}
+  .save:active{filter:brightness(.97)}
+  .foot{color:#93a1b8;font-size:12px;text-align:center;margin-top:14px;line-height:1.7}
+  .mask{position:fixed;inset:0;background:rgba(12,24,44,.42);display:none;align-items:center;justify-content:center;padding:24px;z-index:9}
+  .mask.show{display:flex}
+  .modal{width:100%;max-width:360px;background:#fff;border-radius:20px;padding:22px;text-align:center;
+    box-shadow:0 20px 50px rgba(10,25,50,.25)}
+  .mtitle{font-size:17px;font-weight:800;color:var(--blue);margin-bottom:16px;line-height:1.6;word-break:break-all}
+  .mbtn{display:block;width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(135deg,#1e66ff,#4d8bff);
+    color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+  .mclose{margin-top:10px;background:none;border:0;color:#93a1b8;font-size:13px;cursor:pointer}
+  @media (prefers-color-scheme: dark){
+    :root{--bg1:#0d1524;--bg2:#0a111d;--ink:#e8eefb;--sub:#94a3bd;--line:#1d2a41}
+    body{background:linear-gradient(160deg,#0d1524,#0a111d 60%)}
+    .card{background:#111a2b}
+    .perm{background:#13203a}
+    .copy{background:#16233a}
+    .tag{background:#16233a;color:#8fa3c8}
+    .modal{background:#111a2b}
+  }
+</style>
 </head>
-<body>正在跳转至 <a href="https://tk666.cn/">https://tk666.cn</a></body>
+<body>
+<div class="wrap">
+  <h1>本站最新地址</h1>
+  <p class="sub">请收藏本页，防止走丢</p>
+
+  <button class="perm" id="permBtn">永久网址：<b id="permText"></b></button>
+
+  <div class="list" id="list"></div>
+
+  <p class="hint">点击地址可直接进入 · <span style="color:#17b26a">●</span> 可访问　<span style="color:#ef4444">●</span> 不可访问　<span style="color:#b6c2d6">●</span> 检测中</p>
+
+  <button class="save" id="saveBtn">一键保存为图片</button>
+  <p class="foot">保存图片后可随时找回本站 · 建议同时添加到浏览器书签</p>
+</div>
+
+<div class="mask" id="mask">
+  <div class="modal">
+    <div class="mtitle" id="mtitle"></div>
+    <button class="mbtn" id="goBtn">进入主站</button>
+    <button class="mclose" id="closeBtn">关闭</button>
+  </div>
+</div>
+
+<canvas id="cv" style="display:none"></canvas>
+
+<script>
+(function () {
+  "use strict";
+
+  // ======== 配置区：以后加/换地址只改这里 ========
+  var CONFIG = {
+    brand: "TK666",
+    permanent: "tk666.cn",
+    permanentUrl: "https://tk666.cn",
+    entries: [
+      { name: "永久主站", url: "https://tk666.cn", tag: "主站" },
+      { name: "地址一", url: "https://tk666-redirect.g2007r0426l.workers.dev", tag: "Workers" },
+      { name: "地址二", url: "https://polished-river-6355.g2007r0426l.workers.dev", tag: "Workers" },
+      { name: "地址三", url: "https://tk666-nav.netlify.app", tag: "导航页" },
+      { name: "地址四", url: "https://g2007r0426l-sudo.github.io/tk666-nav/", tag: "导航页" },
+      { name: "地址五", url: "https://tk666-nav.vercel.app", tag: "导航页" },
+      { name: "地址六", url: "https://tk666cn.duckdns.org", tag: "备用" }
+    ],
+    // 主站优先顺序（点“进入主站”时按此顺序取第一个可用的）
+    mainOrder: [
+      "https://tk666.cn",
+      "https://tk666-redirect.g2007r0426l.workers.dev",
+      "https://polished-river-6355.g2007r0426l.workers.dev"
+    ]
+  };
+  // ============================================
+
+  var $ = function (id) { return document.getElementById(id); };
+  var statusMap = {};   // url -> 'ok' | 'bad' | 'idle'
+
+  function ping(url) {
+    return new Promise(function (resolve) {
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = setTimeout(function () {
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        resolve(false);
+      }, 6000);
+      var u = url + (url.indexOf("?") >= 0 ? "&" : "?") + "_=" + Date.now();
+      var opts = { mode: "no-cors", cache: "no-store", redirect: "follow" };
+      if (ctrl) { opts.signal = ctrl.signal; }
+      fetch(u, opts).then(function () {
+        clearTimeout(timer); resolve(true);
+      }).catch(function () {
+        clearTimeout(timer); resolve(false);
+      });
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        resolve();
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function openModal(title, url) {
+    $("mtitle").textContent = title;
+    $("goBtn").onclick = function () { window.location.href = url; };
+    $("mask").classList.add("show");
+  }
+
+  function render() {
+    $("permText").textContent = CONFIG.permanent;
+    var list = $("list");
+    list.innerHTML = "";
+    CONFIG.entries.forEach(function (e, i) {
+      var card = document.createElement("div");
+      card.className = "card";
+      card.setAttribute("data-url", e.url);
+
+      var num = document.createElement("div");
+      num.className = "num";
+      num.textContent = String(i + 1);
+
+      var meta = document.createElement("div");
+      meta.className = "meta";
+
+      var name = document.createElement("div");
+      name.className = "name";
+      var dot = document.createElement("span");
+      dot.className = "dot";
+      dot.id = "dot-" + i;
+      var nameText = document.createElement("span");
+      nameText.textContent = e.name;
+      name.appendChild(dot);
+      name.appendChild(nameText);
+      if (e.tag) {
+        var tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = e.tag;
+        name.appendChild(tag);
+      }
+
+      var urlEl = document.createElement("div");
+      urlEl.className = "url";
+      urlEl.textContent = e.url.replace(/^https?:\/\//, "");
+
+      meta.appendChild(name);
+      meta.appendChild(urlEl);
+
+      var btn = document.createElement("button");
+      btn.className = "copy";
+      btn.type = "button";
+      btn.textContent = "复制";
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        copyText(e.url).then(function () {
+          btn.textContent = "已复制";
+          setTimeout(function () { btn.textContent = "复制"; }, 1500);
+        }).catch(function () {
+          btn.textContent = "复制失败";
+          setTimeout(function () { btn.textContent = "复制"; }, 1500);
+        });
+      });
+
+      card.appendChild(num);
+      card.appendChild(meta);
+      card.appendChild(btn);
+      card.addEventListener("click", function () { window.location.href = e.url; });
+      list.appendChild(card);
+    });
+  }
+
+  function setDot(i, state) {
+    var dot = $("dot-" + i);
+    if (!dot) { return; }
+    dot.className = "dot " + (state === "ok" ? "ok" : state === "bad" ? "bad" : "");
+  }
+
+  function checkAll() {
+    CONFIG.entries.forEach(function (e, i) {
+      ping(e.url).then(function (alive) {
+        statusMap[e.url] = alive ? "ok" : "bad";
+        setDot(i, alive ? "ok" : "bad");
+      });
+    });
+  }
+
+  function pickMain() {
+    var order = CONFIG.mainOrder.slice();
+    // 优先返回已检测为可用的
+    for (var i = 0; i < order.length; i++) {
+      if (statusMap[order[i]] === "ok") { return order[i]; }
+    }
+    return order[0] || CONFIG.permanentUrl;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function saveImage() {
+    var cv = $("cv");
+    var ratio = 2;
+    var W = 1080;
+    var pad = 64;
+    var rowH = 96;
+    var headH = 300;
+    var footH = 150;
+    var H = headH + CONFIG.entries.length * rowH + footH;
+
+    cv.width = W * ratio;
+    cv.height = H * ratio;
+    var ctx = cv.getContext("2d");
+    ctx.scale(ratio, ratio);
+
+    // 背景
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#eef4ff");
+    bg.addColorStop(1, "#f9fbff");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 顶部光晕
+    var glow = ctx.createRadialGradient(W / 2, 40, 10, W / 2, 40, 420);
+    glow.addColorStop(0, "rgba(30,102,255,0.14)");
+    glow.addColorStop(1, "rgba(30,102,255,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, 360);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#0b1f3a";
+    ctx.font = "800 52px system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
+    ctx.fillText("本站最新地址", W / 2, 118);
+
+    ctx.fillStyle = "#5a6b85";
+    ctx.font = "26px system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
+    ctx.fillText("请收藏本页，防止走丢", W / 2, 168);
+
+    // 永久网址胶囊
+    var pillW = 560, pillH = 66, pillX = (W - pillW) / 2, pillY = 208;
+    var pillG = ctx.createLinearGradient(pillX, pillY, pillX + pillW, pillY + pillH);
+    pillG.addColorStop(0, "#1e66ff");
+    pillG.addColorStop(1, "#4d8bff");
+    ctx.fillStyle = pillG;
+    roundRect(ctx, pillX, pillY, pillW, pillH, 33);
+    ctx.fill();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 30px system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
+    ctx.fillText("永久网址：" + CONFIG.permanent, W / 2, pillY + 44);
+
+    // 地址列表
+    var y = headH;
+    CONFIG.entries.forEach(function (e, i) {
+      var cardX = pad, cardY = y, cardW = W - pad * 2, cardH = 76;
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowColor = "rgba(20,50,110,0.08)";
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 4;
+      roundRect(ctx, cardX, cardY, cardW, cardH, 18);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+
+      // 序号圆
+      var cx = cardX + 48, cy = cardY + cardH / 2, rad = 22;
+      var cg = ctx.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad);
+      cg.addColorStop(0, "#1e66ff");
+      cg.addColorStop(1, "#4d8bff");
+      ctx.fillStyle = cg;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 22px system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(String(i + 1), cx, cy + 8);
+
+      // 名称 + 地址
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#0b1f3a";
+      ctx.font = "700 26px system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
+      ctx.fillText(e.name + (e.tag ? "  ·  " + e.tag : ""), cardX + 92, cardY + 32);
+
+      ctx.fillStyle = "#5a6b85";
+      ctx.font = "22px system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
+      var shown = e.url.replace(/^https?:\/\//, "");
+      if (shown.length > 46) { shown = shown.slice(0, 44) + "…"; }
+      ctx.fillText(shown, cardX + 92, cardY + 62);
+
+      y += rowH;
+    });
+
+    // 页脚
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#93a1b8";
+    ctx.font = "22px system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
+    ctx.fillText("截图或保存本图，换设备也能找回", W / 2, H - 74);
+    ctx.fillStyle = "#b7c3d6";
+    ctx.font = "20px system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
+    ctx.fillText(new Date().toLocaleDateString("zh-CN"), W / 2, H - 38);
+
+    var url = cv.toDataURL("image/png");
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "tk666-address.png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  // 事件
+  $("permBtn").addEventListener("click", function () {
+    openModal("永久网址：" + CONFIG.permanent, CONFIG.permanentUrl);
+  });
+  $("goBtn").addEventListener("click", function () {
+    window.location.href = CONFIG.permanentUrl;
+  });
+  $("closeBtn").addEventListener("click", function () {
+    $("mask").classList.remove("show");
+  });
+  $("mask").addEventListener("click", function (ev) {
+    if (ev.target === $("mask")) { $("mask").classList.remove("show"); }
+  });
+  $("saveBtn").addEventListener("click", saveImage);
+
+  // 启动
+  render();
+  checkAll();
+
+  // “进入主站”自动选择：3 秒后如果用户没操作不自动跳，避免干扰
+  window.__tk666PickMain = pickMain;
+})();
+</script>
+</body>
 </html>
